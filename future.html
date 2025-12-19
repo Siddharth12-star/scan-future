@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Palm Destiny Scanner</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:#0f172a;
+      color:#e5e7eb;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .card{
+      background:#111827;
+      padding:24px;
+      border-radius:16px;
+      width:100%;
+      max-width:430px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+      text-align:center;
+      position:relative;
+    }
+
+    h1{font-size:22px;margin-bottom:6px}
+    p{font-size:14px;color:#9ca3af;margin-bottom:14px}
+
+    .scan{
+      position:relative;
+      height:220px;
+      margin:18px 0;
+      border:2px dashed #374151;
+      border-radius:14px;
+      overflow:hidden;
+    }
+
+    .hand{font-size:96px;margin-top:20px;opacity:.9}
+
+    .laser{
+      position:absolute;top:0;left:0;width:100%;height:4px;
+      background:#22c55e;opacity:0;box-shadow:0 0 14px #22c55e;
+    }
+
+    .scanning .laser{opacity:1;animation:scan 1.2s linear infinite}
+
+    @keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(190px)}}
+
+    .progress{
+      position:absolute;bottom:12px;left:12px;right:12px;height:10px;
+      background:#020617;border-radius:999px;
+    }
+
+    .bar{height:100%;width:0%;background:#22c55e;border-radius:999px}
+
+    .stage{position:absolute;bottom:34px;left:0;right:0;font-size:13px;color:#9ca3af}
+
+    input{
+      width:100%;padding:10px;border-radius:10px;border:none;
+      margin-bottom:8px;font-size:14px
+    }
+
+    button{
+      width:100%;padding:12px;border:none;border-radius:12px;
+      background:#22c55e;color:#052e16;font-size:16px;cursor:pointer
+    }
+
+    button:active{transform:scale(.97)}
+
+    .result{
+      margin-top:16px;background:#020617;padding:14px;
+      border-radius:12px;display:none;font-size:14px
+    }
+
+    .score{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    .pill{background:#111827;padding:8px;border-radius:10px;font-size:13px}
+
+    .share{margin-top:12px;background:#2563eb;color:#fff}
+
+    .shake{animation:shake .5s}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+    .footer{
+      margin-top:14px;font-size:12px;color:#6b7280;letter-spacing:1px
+    }
+
+    .footer span{
+      color:#38bdf8;font-weight:bold
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🖐️ AI Palm Destiny Scanner</h1>
+  <p>Scan Now par click kijiye — AI aapka future analyze karega (for fun).</p>
+
+  <div class="scan" id="scanBox">
+    <div class="hand">✋</div>
+    <div class="laser"></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="stage" id="stage">Ready to scan</div>
+  </div>
+
+  <input type="text" id="nameInput" placeholder="Apna naam likhiye">
+  <input type="number" id="ageInput" placeholder="Apni age likhiye">
+
+  <button onclick="startScan()">Scan Now</button>
+
+  <div class="result" id="result"></div>
+
+  <div class="footer">Crafted with mystery by <span>@SIDDHARTH</span></div>
+</div>
+
+<script>
+  const stages=[
+    'Initializing AI core…',
+    'Scanning palm lines…',
+    'Analyzing age factor…',
+    'Calculating destiny…',
+    'Finalizing future…'
+  ];
+
+  const futures=[
+    n=>`${n} : <span style="color:#f87171;font-weight:bold">2026 ME APKI DUNIYA KHATM H</span>`,
+    n=>`${n} : <span style="color:#fbbf24;font-weight:bold">Zindagi me bahut bada twist aane wala hai</span>`,
+    n=>`${n} : <span style="color:#34d399;font-weight:bold">Aapke andar chhupi power jaldi jaag jayegi</span>`,
+    n=>`${n} : <span style="color:#60a5fa;font-weight:bold">Agle 12 mahino me sab kuch badalne wala hai</span>`,
+    n=>`${n} : <span style="color:#fb7185;font-weight:bold">WARNING ⚠️ Galat faisla bhaari pad sakta hai</span>`
+  ];
+
+  function startScan(){
+    const name=document.getElementById('nameInput').value.trim();
+    const age=document.getElementById('ageInput').value.trim();
+
+    if(!name || !age){alert('Naam aur age dono likhiye');return}
+
+    const box=document.getElementById('scanBox');
+    const bar=document.getElementById('bar');
+    const stage=document.getElementById('stage');
+    const result=document.getElementById('result');
+
+    result.style.display='none';
+    bar.style.width='0%';
+    box.classList.add('scanning');
+
+    let p=0,i=0;
+    stage.innerText=stages[0];
+
+    const timer=setInterval(()=>{
+      p+=5;bar.style.width=p+'%';
+      if(p%20===0 && i<stages.length){stage.innerText=stages[i];i++}
+      if(p>=100){clearInterval(timer);box.classList.remove('scanning');showResult(name,age)}
+    },120);
+  }
+
+  function showResult(name,age){
+    const pick=futures[Math.floor(Math.random()*futures.length)];
+
+    const life=Math.floor(Math.random()*30)+70;
+    const money=Math.floor(Math.random()*50)+10;
+    const danger=Math.floor(Math.random()*60)+40;
+
+    result.innerHTML=`
+      <strong>Future Result</strong><br><br>
+      ${pick(name)}<br><small>Age factor: ${age} years</small>
+      <div class="score">
+        <div class="pill">Life Line: ${life}%</div>
+        <div class="pill">Money: ${money}%</div>
+        <div class="pill">Danger Level: ${danger}%</div>
+        <div class="pill">AI Confidence: ${Math.floor(Math.random()*20)+80}%</div>
+      </div>
+      <button class="share" onclick="share()">Share with friends 😈</button>
+      <br><small>For entertainment only</small>`;
+
+    result.style.display='block';
+    const box=document.getElementById('scanBox');
+    box.classList.add('shake');
+    setTimeout(()=>box.classList.remove('shake'),500);
+  }
+
+  function share(){
+    const text='AI Palm Destiny Scanner 😈 Apna future check karo!';
+    if(navigator.share){navigator.share({text})}
+    else{navigator.clipboard.writeText(text);alert('Copied!')}
+  }
+</script>
+
+</body>
+</html>
